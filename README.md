@@ -49,7 +49,7 @@ is **implemented but needs external credentials** to exercise.
 | Production build (`npm run build`)    | ✅ Verified              | All routes compile; no type errors.                                                                                                                                                                                                                             |
 | Type checking (`npm run typecheck`)   | ✅ Verified              | TypeScript strict, 0 errors.                                                                                                                                                                                                                                    |
 | Linting (`npm run lint`)              | ✅ Verified              | ESLint 9 flat config, 0 errors / 0 warnings.                                                                                                                                                                                                                    |
-| Unit + integration tests (`npm test`) | ✅ Verified              | 95 tests across 9 files (including a rendered component).                                                                                                                                                                                                       |
+| Unit + integration tests (`npm test`) | ✅ Verified              | 96 tests across 10 files (including a rendered component and environment parsing).                                                                                                                                                                              |
 | End-to-end tests (`npm run test:e2e`) | ✅ Verified              | 13 Playwright tests: public pages, privacy redirects, demo sign-in, the full account journey (sign-up, project CRUD, evidence upload, GitHub import, publishing, privacy change), archive/restore status preservation, PDF export and the social preview image. |
 | Demo mode (no credentials)            | ✅ Verified              | Full app against an in-memory adapter, clearly labelled in the UI.                                                                                                                                                                                              |
 | Authentication (Supabase)             | ⚠️ Needs configuration   | Code path complete; not exercised against a live project.                                                                                                                                                                                                       |
@@ -292,7 +292,9 @@ Available scripts:
 
 ## Environment configuration
 
-Copy `.env.example` to `.env.local`. Only the first two values are needed for Supabase mode.
+Copy `.env.example` to `.env.local`. Supabase mode requires `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_ANON_KEY`; also set `NEXT_PUBLIC_SITE_URL` so metadata and OAuth
+redirects use your real origin.
 
 | Variable                        | Required                                 | Purpose                                                                                                 |
 | ------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -408,7 +410,7 @@ select cron.schedule(
 ## Testing
 
 ```bash
-npm test            # 95 unit, component and integration tests
+npm test            # 96 unit, component and integration tests
 npm run test:e2e    # Playwright (needs a browser)
 ```
 

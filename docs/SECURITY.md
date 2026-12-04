@@ -276,7 +276,13 @@ relying on them.
 ### Row Level Security (live project)
 
 The SQL editor runs as a privileged role and bypasses RLS. Use a client connection, or assume
-a role explicitly:
+a role explicitly.
+
+This snippet is transaction-scoped: `set local role` and the `true` third argument to
+`set_config` last only until the current transaction ends. Run the whole block inside one
+transaction (`begin;` … `rollback;`), or issue each role switch and its queries in the same
+transaction. Otherwise the statements execute as the privileged SQL-editor role and the counts
+prove nothing.
 
 ```sql
 -- Become authenticated user A
