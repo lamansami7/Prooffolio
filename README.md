@@ -15,7 +15,7 @@ visibility rules rather than client-side filtering.
 - **Licence:** MIT
 - **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase
   (Postgres, Auth, Storage, RLS), GitHub REST API, `@react-pdf/renderer`
-- **Repository:** <https://github.com/lamansami7/prooffolio>
+- **Repository:** <https://github.com/lamansami7/Prooffolio>
 
 ---
 
@@ -263,8 +263,8 @@ is published, the row is explicitly public, and (for projects) the project is no
 Requirements: **Node.js 20.9+** (developed on Node 24), npm 10+.
 
 ```bash
-git clone https://github.com/lamansami7/prooffolio.git
-cd prooffolio
+git clone https://github.com/lamansami7/Prooffolio.git
+cd Prooffolio
 npm install
 cp .env.example .env.local     # optional: the app runs without credentials in demo mode
 npm run dev
@@ -296,19 +296,19 @@ Copy `.env.example` to `.env.local`. Supabase mode requires `NEXT_PUBLIC_SUPABAS
 `NEXT_PUBLIC_SUPABASE_ANON_KEY`; also set `NEXT_PUBLIC_SITE_URL` so metadata and OAuth
 redirects use your real origin.
 
-| Variable                        | Required                                 | Purpose                                                                                                 |
-| ------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`          | Recommended                              | Canonical origin for metadata, OAuth redirects and absolute links. Defaults to `http://localhost:3000`. |
-| `NEXT_PUBLIC_SUPABASE_URL`      | Supabase mode                            | Project URL.                                                                                            |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase mode                            | Public anon key (safe for the browser; RLS protects data).                                              |
-| `SUPABASE_SERVICE_ROLE_KEY`     | Analytics in Supabase mode               | Server-only. Used to insert analytics events past RLS. Never shipped to the client.                     |
-| `GITHUB_CLIENT_ID`              | GitHub integration                       | OAuth App client id.                                                                                    |
-| `GITHUB_CLIENT_SECRET`          | GitHub integration                       | OAuth App client secret. Server-only.                                                                   |
-| `GITHUB_OAUTH_SCOPES`           | Optional                                 | Defaults to `read:user repo`. Narrow it if you only need public repositories.                           |
-| `AUTH_SECRET`                   | Production demo mode; recommended always | 32+ random characters. Signs demo session cookies and salts the analytics visitor hash.                 |
-| `TOKEN_ENCRYPTION_KEY`          | GitHub integration                       | 32-byte key (64 hex chars or base64). AES-256-GCM key for stored GitHub tokens.                         |
-| `ADAPTER`                       | Optional                                 | Force `demo` or `supabase`. Empty = auto-detect.                                                        |
-| `ANALYTICS_RETENTION_DAYS`      | Optional                                 | Display value for retention, default 90. Pair with the purge function.                                  |
+| Variable                        | Required                                 | Purpose                                                                                                                      |
+| ------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`          | Recommended                              | Canonical origin for metadata, OAuth redirects and absolute links. Falls back to `VERCEL_URL`, then `http://localhost:3000`. |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Supabase mode                            | Project URL.                                                                                                                 |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase mode                            | Public anon key (safe for the browser; RLS protects data).                                                                   |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Analytics in Supabase mode               | Server-only. Used to insert analytics events past RLS. Never shipped to the client.                                          |
+| `GITHUB_CLIENT_ID`              | GitHub integration                       | OAuth App client id.                                                                                                         |
+| `GITHUB_CLIENT_SECRET`          | GitHub integration                       | OAuth App client secret. Server-only.                                                                                        |
+| `GITHUB_OAUTH_SCOPES`           | Optional                                 | Defaults to `read:user repo`. Narrow it if you only need public repositories.                                                |
+| `AUTH_SECRET`                   | Production demo mode; recommended always | 32+ random characters. Signs demo session cookies and salts the analytics visitor hash.                                      |
+| `TOKEN_ENCRYPTION_KEY`          | GitHub integration                       | 32-byte key (64 hex chars or base64). AES-256-GCM key for stored GitHub tokens.                                              |
+| `ADAPTER`                       | Optional                                 | Force `demo` or `supabase`. Empty = auto-detect.                                                                             |
+| `ANALYTICS_RETENTION_DAYS`      | Optional                                 | Display value for retention, default 90. Pair with the purge function.                                                       |
 
 Generate secrets:
 

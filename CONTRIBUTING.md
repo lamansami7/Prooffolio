@@ -8,8 +8,8 @@ documentation and security over clever abstractions.
 ## Getting set up
 
 ```bash
-git clone https://github.com/lamansami7/prooffolio.git
-cd prooffolio
+git clone https://github.com/lamansami7/Prooffolio.git
+cd Prooffolio
 npm install
 cp .env.example .env.local   # optional; the app runs in demo mode without it
 npm run dev
