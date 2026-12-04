@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   Prooffolio design tokens
+   Dark is the primary theme; `.light` overrides the same variable names, so
+   every component reads semantic tokens instead of hard-coded colours.
+   -------------------------------------------------------------------------- */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: dark;
+
+  --canvas: #070a11;
+  --canvas-elevated: #0a0f18;
+  --surface: #0c121c;
+  --surface-raised: #111925;
+  --surface-hover: #16202e;
+  --overlay: rgb(4 7 12 / 0.72);
+
+  --border: #1c2635;
+  --border-strong: #2a374a;
+  --border-accent: #3b5da8;
+
+  --fg: #f2f5fa;
+  --fg-muted: #a2afc2;
+  --fg-subtle: #74829a;
+  --fg-inverted: #060a12;
+
+  --accent: #5b8cff;
+  --accent-strong: #3d72f0;
+  --accent-soft: #16233c;
+  --accent-contrast: #f7f9ff;
+  --violet: #a78bfa;
+  --violet-soft: #1e1a36;
+
+  --success: #4ade80;
+  --success-soft: #10241a;
+  --warning: #fbbf24;
+  --warning-soft: #2a2110;
+  --danger: #f87171;
+  --danger-soft: #2a1416;
+  --info: #60a5fa;
+  --info-soft: #111f33;
+
+  --ring: #7aa2ff;
+  --shadow-color: 220 60% 2%;
+}
+
+.light {
+  color-scheme: light;
+
+  --canvas: #f7f8fb;
+  --canvas-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-hover: #f1f4f9;
+  --overlay: rgb(15 23 42 / 0.45);
+
+  --border: #e2e7f0;
+  --border-strong: #cbd4e1;
+  --border-accent: #9db6f5;
+
+  --fg: #0b1220;
+  --fg-muted: #4b586e;
+  --fg-subtle: #6b7789;
+  --fg-inverted: #f8fafc;
+
+  --accent: #2f61e0;
+  --accent-strong: #1e4dc7;
+  --accent-soft: #eaf0ff;
+  --accent-contrast: #ffffff;
+  --violet: #7c5cd6;
+  --violet-soft: #f1ecff;
+
+  --success: #15803d;
+  --success-soft: #e8f7ee;
+  --warning: #a16207;
+  --warning-soft: #fdf6e3;
+  --danger: #b42318;
+  --danger-soft: #fdeceb;
+  --info: #1d4ed8;
+  --info-soft: #eaf0ff;
+
+  --ring: #2f61e0;
+  --shadow-color: 220 40% 40%;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-elevated: var(--canvas-elevated);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-hover: var(--surface-hover);
+  --color-overlay: var(--overlay);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-accent: var(--border-accent);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-inverted: var(--fg-inverted);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --color-ring: var(--ring);
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+
+  --shadow-subtle: 0 1px 2px 0 rgb(0 0 0 / 0.28);
+  --shadow-card: 0 1px 1px 0 rgb(0 0 0 / 0.24), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --shadow-lifted: 0 24px 60px -24px rgb(0 0 0 / 0.7);
+
+  --tracking-tightest: -0.035em;
+
+  --animate-reveal: reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 32%, transparent);
+    color: var(--fg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  hr {
+    border-color: var(--border);
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 1280px) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--fg) 20%, var(--fg-muted) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer components {
+  .surface-panel {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .grid-backdrop {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--border) 70%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--border) 70%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+
+  .prose-proof {
+    color: var(--fg-muted);
+    line-height: 1.7;
+  }
+
+  .prose-proof h2 {
+    color: var(--fg);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose-proof h3 {
+    color: var(--fg);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .prose-proof p {
+    margin-block: 0.75rem;
+  }
+
+  .prose-proof ul {
+    margin-block: 0.75rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .prose-proof li {
+    margin-block: 0.25rem;
+  }
+
+  .prose-proof a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Print styles for the resume preview: only the sheet survives. */
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #111827 !important;
+    }
+
+    .print-hide {
+      display: none !important;
+    }
+
+    .print-sheet {
+      box-shadow: none !important;
+      border: 0 !important;
+      margin: 0 !important;
+      width: 100% !important;
+      max-width: none !important;
+    }
+
+    @page {
+      margin: 12mm;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
